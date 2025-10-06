@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Book Explorer</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: rgb(26, 25, 22);
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        #log {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 80px);
+            padding: 20px;
+        }
+
+        .form-wrapper {
+            padding: 40px 40px 35px 30px;
+            border-radius: 20px;
+            background: whitesmoke;
+            box-shadow: 10px 10px 20px #b3b3b3, -10px -10px 20px #ffffff;
+        }
+
+        .form-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #580c0c;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px #b3b3b3;
+        }
+
+        .form-group {
+            position: relative;
+            width: 280px;
+            margin-bottom: 30px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 12px;
+            border: none;
+            font-size: 16px;
+            color: #333;
+            background: #e0e0e0;
+            outline: none;
+            box-shadow: inset 4px 4px 8px #b3b3b3, inset -4px -4px 8px #ffffff;
+            transition: 0.3s ease all;
+            border-radius: 8px;
+        }
+
+        .form-group input:focus {
+            box-shadow: inset 2px 2px 4px #b3b3b3, inset -2px -2px 4px #ffffff, 0 0 0 2px #580c0c;
+        }
+
+        .form-group label {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            font-size: 16px;
+            color: #777;
+            pointer-events: none;
+            transition: 0.3s ease all;
+        }
+
+        .form-group input:focus~label,
+        .form-group input:valid~label {
+            top: -10px;
+            left: 10px;
+            font-size: 13px;
+            color: #580c0c;
+            padding: 0 6px;
+            background: whitesmoke;
+            border-radius: 6px;
+            box-shadow: 2px 2px 4px #b3b3b3, -2px -2px 4px #ffffff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #580c0c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 4px 4px 8px #b3b3b3, -4px -4px 8px #ffffff;
+            transition: 0.3s ease all;
+        }
+
+        .submit-btn:hover {
+            background: #7a1010;
+            box-shadow: 2px 2px 4px #b3b3b3, -2px -2px 4px #ffffff;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .form-footer a {
+            color: #580c0c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="fixed w-full bg-gray-900 text-amber-800 top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="font-bold text-2xl shadow-md text-amber-700">Book Explorer</h1>
+            <nav>
+                <ul class="flex flex-wrap gap-4">
+                    <li><a href="index.html" class="hover:underline text-amber-600 transition-colors font-bold">Home</a>
+                    </li>
+                    <li><a href="favorite.html"
+                            class="hover:underline text-amber-600 transition-colors font-bold">Favorites</a></li>
+                    <li><a href="about.html"
+                            class="hover:underline text-amber-600 transition-colors font-bold">About</a></li>
+                    <li><a href="login.html"
+                            class="hover:underline text-amber-600 transition-colors font-bold">Sign-In</a></li>
+                    <li><a href="#" onclick="showCreateAccount(); return false;"
+                            class="hover:underline text-amber-600 transition-colors font-bold">Create Account</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="login-section">
+        <div id="log">
+            <div class="form-wrapper">
+                <h2 class="form-title">Sign In</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <input type="email" id="email" required>
+                        <label for="email">Email</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" required>
+                        <label for="password">Password</label>
+                    </div>
+                    <div id="error-message"
+                        style="color: #580c0c; text-align: center; margin-bottom: 15px; font-size: 14px; display: none;">
+                    </div>
+                    <button type="submit" class="submit-btn">Sign In</button>
+                    <div class="form-footer">
+                        Don't have an account? <a href="#" onclick="showCreateAccount(); return false;">Create
+                            Account</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    <section id="create-section" style="display: none;">
+        <div id="log">
+            <div class="form-wrapper">
+                <h2 class="form-title">Create Account</h2>
+                <form id="create-form">
+                    <div class="form-group">
+                        <input type="text" id="fullname" required>
+                        <label for="fullname">Full Name</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email-create" required>
+                        <label for="email-create">Email</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" required>
+                        <label for="phone">Phone</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password-create" required>
+                        <label for="password-create">Password</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="confirm-password" required>
+                        <label for="confirm-password">Confirm Password</label>
+                    </div>
+                    <div id="error-message-create"
+                        style="color: #580c0c; text-align: center; margin-bottom: 15px; font-size: 14px; display: none;">
+                    </div>
+                    <button type="submit" class="submit-btn">Create Account</button>
+                    <div class="form-footer">
+                        Already have an account? <a href="#" onclick="showLogin(); return false;">Sign In</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-12">
+        <div class="container mx-auto px-4 py-6 text-center">
+            <p class="text-xl text-amber-800"><i>By Deborah TETA</i></p>
+            <p>&copy; 2025 Book Explorer. Data provided by Open Library API.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle between Login and Create Account forms
+        function showCreateAccount() {
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('create-section').style.display = 'block';
+        }
+
+        function showLogin() {
+            document.getElementById('create-section').style.display = 'none';
+            document.getElementById('login-section').style.display = 'block';
+        }
+
+        // Handle Login Form Submission
+        document.getElementById('login-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('error-message');
+
+            // Get stored user data
+            const storedUser = localStorage.getItem('bookExplorerUser');
+
+            if (!storedUser) {
+                errorMessage.textContent = 'No account found. Please create an account first.';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            const user = JSON.parse(storedUser);
+
+            // Validate credentials
+            if (user.email === email && user.password === password) {
+                // Store logged in status
+                localStorage.setItem('bookExplorerLoggedIn', 'true');
+                localStorage.setItem('bookExplorerCurrentUser', email);
+
+                alert('Login successful! Welcome back, ' + user.fullname + '!');
+
+                // Redirect to home page
+                window.location.href = 'index.html';
+            } else {
+                errorMessage.textContent = 'Invalid email or password!';
+                errorMessage.style.display = 'block';
+            }
+        });
+
+        // Handle Create Account Form Submission
+        document.getElementById('create-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email-create').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password-create').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const errorMessage = document.getElementById('error-message-create');
+
+            // Validate passwords match
+            if (password !== confirmPassword) {
+                errorMessage.textContent = 'Passwords do not match!';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            // Validate password length
+            if (password.length < 6) {
+                errorMessage.textContent = 'Password must be at least 6 characters!';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            // Create user object
+            const user = {
+                fullname: fullname,
+                email: email,
+                phone: phone,
+                password: password
+            };
+
+            // Store user in localStorage
+            localStorage.setItem('bookExplorerUser', JSON.stringify(user));
+
+            // Show success message
+            alert('Account created successfully! Redirecting to Sign In...');
+
+            // Show login form
+            showLogin();
+        });
+    </script>
+</body>
+
+</html>
