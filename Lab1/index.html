@@ -5,21 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book-Explorer</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+    .hidden { display: none; }
+    .line-clamp-2 {
+        display: -webkit-box;
+    
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .spinner {
+        border: 4px solid rgba(0, 0, 0, 0.1);
+        border-left: 4px solid #b45309;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+<script type="module" src="index.js" defer></script>
 </head>
 <body class="font-sans bg-black">
-    <header class="fixed w-full bg-gray-900 text-amber-800">
+    <header class="z-20 fixed w-full bg-gray-900 text-amber-800">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
             <h1 class="font-bold text-2xl shadow-md text-amber-700">Book Explorer</h1>
 <nav>
     <ul class="flex flex-wrap gap-4">
         <li><a href="index.html" class="hover:underline text-amber-600 transition-colors font-bold">Home</a></li>
-        <li><a href="favorite.html" class="hover:underline text-amber-600 transition-colors font-bold">Favorites</a></li>
+        <li><a href="../Lab2/favorite.html" class="hover:underline text-amber-600 transition-colors font-bold">Favorites</a></li>
         <li><a href="about.html" class="hover:underline text-amber-600 transition-colors font-bold">About</a></li>
         <li><a href="login.html" class="hover:underline text-amber-600 transition-colors font-bold">Sign-In</a></li>
     </ul>
 </nav>
 
-        </div>
+        </div>  
     </header>
     <section>
         <div id="ome">
@@ -33,7 +55,7 @@
                     <div class="max-w-2xl mx-auto">
                         <div class="flex flex-col sm:flex-row gap-2">
                             <input type="text" id="search-input" placeholder="Search for books by title..."
-                                class="flex-1 px-4 py-3 rounded-lg text-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-300">
+                                class="flex-1 px-4 py-3 rounded-lg text-gray-300 focus:outline focus:ring-2 focus:ring-purple-300">
                             <button onclick="searchBooks()"
                                 class="bg-white text-amber-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-900 transition">
                                 Search
@@ -60,7 +82,7 @@
                         <div class="p-4">
                             <h3 class="font-bold text-lg mb-2 text-gray-800">Book Title</h3>
                             <p class="text-gray-600 text-sm mb-3">Author Name</p>
-                            <button class="w-full bg-amber-900 hover:bg-red-900 text-white py-2 px-4 rounded transition">
+                            <button class="w-full bg-amber-900 hover:bg-amber-800 text-white py-2 px-4 rounded transition">
                                 Add to Favorites
                             </button>
                         </div>
@@ -71,7 +93,7 @@
                         <div class="p-4">
                             <h3 class="font-bold text-lg mb-2 text-gray-800">Another Book</h3>
                             <p class="text-gray-600 text-sm mb-3">Another Author</p>
-                            <button class="w-full bg-amber-900 hover:bg-red-900 text-white py-2 px-4 rounded transition">
+                            <button class="w-full bg-amber-900 hover:bg-amber-800 text-white py-2 px-4 rounded transition">
                                 Add to Favorites
                             </button>
                         </div>
@@ -108,7 +130,7 @@
     <footer class="bg-gray-900 text-white mt-12">
         <div class="container mx-auto px-4 py-6 text-center">
             <p class="text-xl text-amber-800"><i>By Deborah TETA</i></p>
-            <p>&copy; 2025 Book Explorer. Data provided by Open Library API.</p>
+            <p>&copy; 2025 Book Explorer...</p>
         </div>
     </footer>
 </body>
